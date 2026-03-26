@@ -104,6 +104,9 @@ int main(void)
     .register_pin = RS_Pin
   };
   beginLCD(&lcdh);
+  char test[] = "HELLO WORLD";
+  char button[] = "HI";
+  writeLCD(&lcdh, test);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -121,6 +124,7 @@ int main(void)
           HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_RESET);
         else
           HAL_GPIO_WritePin(LD2_GPIO_Port, LD2_Pin, GPIO_PIN_SET);
+        writeLCD(&lcdh, button);
       }
 
     HAL_Delay(100);
